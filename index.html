@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Display</title>
+    <link rel="stylesheet" href="./src/output.css">
+</head>
+
+<body class="flex justify-center items-center bg-gray-400 h-screen ">
+    <div class=" container w-150 mx-auto flex flex-col justify-between items-center bg-blue-200 p-10 rounded-2xl">
+        <h1 class="text-6xl  font-bold   text-white" id="default-time">00 : 00 : 00 : 00</h1>
+        <div class="btn-contianer  flex gap-5 mt-10  ">
+            <button
+                class=" text-lg  rounded-xl font-bold  text-green-500 border  border-green-500 px-3 py-1 hover:bg-green-200 transition ease-in  hover:text-green-800 hover:border-0 ">Start</button>
+            <button
+                class="text-lg  rounded-xl font-bold  text-red-500 border  border-red-500  px-4 py-1 hover:bg-red-200 hover:text-red-800 transition ease-in delay-75 hover:border-0">Stop</button>
+            <button
+                class="text-lg  rounded-xl font-bold  text-yellow-500 border  border-yellow-500 px-3 py-1  hover:bg-amber-200 hover:text-yellow-800 transition ease-in hover:border-0">Reset</button>
+        </div>
+
+    </div>
+
+</body>
+<script>
+    "use strict"
+    let defaultTime = document.querySelector("#default-time");
+    let start = document.querySelectorAll("button")[0];
+    let stop = document.querySelectorAll("button")[1];
+    let reset = document.querySelectorAll("button")[2];
+    let clockInterval = null;
+
+    function updateClock() {
+        const now = new Date();
+        const hour = String(now.getHours()).padStart(2, '0');
+        const minute = String(now.getMinutes()).padStart(2, '0');
+        const second = String(now.getSeconds()).padStart(2, '0');
+        const millisecond = String(Math.floor(now.getMilliseconds() / 10)).padStart(2, '0')
+        defaultTime.textContent = `${hour} : ${second} : ${minute} : ${millisecond}`;
+    }
+    start.addEventListener("click", () => {
+        if (!clockInterval) {
+            clockInterval = setInterval(updateClock, 10);
+        }
+    });
+    stop.addEventListener("click", () => {
+        clearInterval(clockInterval);
+        clockInterval = null;
+    });
+    reset.addEventListener("click", () => {
+        clearInterval(clockInterval);
+        clockInterval = null;
+        defaultTime.textContent = "00 : 00 : 00 : 00";
+    });
+</script>
+
+</html>
